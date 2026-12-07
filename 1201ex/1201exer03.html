@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <title>프로필 카드 꾸미기</title>
+</head>
+<body>
+    <h1>나만의 프로필 카드 만들기</h1>
+
+    이름:
+    <input type="text" id="name" value="홍길동">
+    <br>
+
+    자기소개:
+    <textarea id="intro">안녕하세요!</textarea>
+    <br>
+
+    배경색:
+    <input type="color" id="color" value="#add8e6">
+    <br>
+
+    글자 크기:
+    <select id="size">
+        <option value="16px">16px</option>
+        <option value="20px" selected>20px</option>
+        <option value="24px">24px</option>
+        <option value="30px">30px</option>
+    </select>
+    <br>
+
+    <button id="reset">초기화</button>
+
+    <div id="card">
+        <h2 id="profileName">홍길동</h2>
+        <p id="profileIntro">안녕하세요!</p>
+    </div>
+</body>
+<script>
+    let nameText = document.querySelector("#name");
+    let introText = document.querySelector("#intro");
+    let ccolor = document.querySelector("#color");
+    let fsize = document.querySelector("#size");
+    let resetBtn = document.querySelector("#reset");
+    let pName = document.querySelector("#profileName");
+    let pIntro = document.querySelector("#profileIntro");
+    let cardset = document.querySelector("#card");
+
+    function resetUpdate(){
+        cardset.style.fontSize = "16px";
+        pName.textContent = "홍길동";
+        pIntro.textContent = "안녕하세요!";
+        cardset.style.backgroundColor = "#add8e6;"
+    }
+    fsize.addEventListener("change", function(){
+        cardset.style.fontSize = fsize.value;
+    });
+    ccolor.addEventListener("change", function(){
+        cardset.style.backgroundColor = ccolor.value;
+    });
+    nameText.addEventListener("input", function(){
+        pName.textContent = nameText.value;
+    });
+    introText.addEventListener("input", function() {
+        pIntro.textContent = introText.value;
+    });
+    resetBtn.addEventListener("click",function(){
+
+    });
+</script>
